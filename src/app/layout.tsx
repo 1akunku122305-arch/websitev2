@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import { Navbar, type NavAnnouncement } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -110,6 +111,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             )}
           </ToastProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
