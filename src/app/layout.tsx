@@ -11,6 +11,7 @@ import { getSession } from '@/lib/auth/session';
 import { getDb } from '@/lib/db';
 import { getMaintenanceState } from '@/lib/maintenance';
 import { isStaff } from '@/lib/auth/session';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export async function generateMetadata(): Promise<Metadata> {
   const db = await getDb();
@@ -110,6 +111,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             )}
           </ToastProvider>
         </ThemeProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
